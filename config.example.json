@@ -1,0 +1,84 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18080,
+    "poll_interval_seconds": 0.25
+  },
+  "classifier": {
+    "provider": "bailian",
+    "model": "qwen3.8-flash",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key": "",
+    "bypass_proxy": true,
+    "enable_thinking": false,
+    "timeout_seconds": 2.5,
+    "min_chars": 5,
+    "auto_threshold": 0.75,
+    "draft_threshold": 0.7,
+    "fallback_to_regex": false,
+    "fallback_classifier": {
+      "provider": "bailian",
+      "model": "deepseek-v4.1-flash",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_key": "",
+      "bypass_proxy": true,
+      "enable_thinking": false,
+      "timeout_seconds": 2.5
+    }
+  },
+  "agent": {
+    "enabled": true,
+    "send_mode": "auto",
+    "auto_switch_group": true,
+    "wake_on_notification_banner": true,
+    "always_watch_banners": true,
+    "send_on_direct_banner_match": false,
+    "log_only_target_groups": true,
+    "auto_rehide_after_wake": true,
+    "auto_rehide_on_draft": false,
+    "wake_banner_keywords": [
+      "群公告",
+      "@所有人"
+    ],
+    "cooldown_seconds": 5.0,
+    "skip_if_self_replied_below": true,
+    "ignore_placeholder_messages": true,
+    "self_names": [
+      "请填写你的姓名",
+      "我"
+    ]
+  },
+  "rules": [
+    {
+      "id": "rule-recruitment-signup",
+      "name": "工作总群任务招募自动报名（百炼双模型语义判定）",
+      "enabled": true,
+      "target_groups": [
+        "国家舆情报告工作总群"
+      ],
+      "min_member_count": 100,
+      "required_group_members": [],
+      "allowed_senders": [],
+      "blocked_senders": [],
+      "only_announcements": false,
+      "keywords": [],
+      "regex": "(?:需|需要|征集|招募|来|招|要)?\\s*[0-9一二三四五六七八九十两]+\\s*(?:个|位|名)\\s*(?:同学|人)|(?:需要|征集|招募).{0,12}(?:报名|参与|同学)",
+      "require_mention": "",
+      "exclude_keywords": [
+        "拉前",
+        "拉一下前",
+        "只需要前",
+        "拉进群",
+        "已满",
+        "满员",
+        "人数够",
+        "够啦",
+        "够了",
+        "的聊天记录"
+      ],
+      "cooldown_seconds": 300,
+      "reply_mode": "template",
+      "reply_template": "报名"
+    }
+  ]
+}

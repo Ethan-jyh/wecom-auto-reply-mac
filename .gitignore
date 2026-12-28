@@ -1,0 +1,18 @@
+# User config with personal API keys & group names (NEVER commit!)
+config.json
+
+# Runtime logs & caches
+agent.log
+agent.log.*
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Compiled binaries & release archives (distributed via GitHub Releases)
+wecom-bridge
+dist/
+
+# macOS metadata
+.DS_Store
+._*
